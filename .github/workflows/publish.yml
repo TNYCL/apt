@@ -2,6 +2,11 @@
 name: Publish
 on:
   workflow_dispatch:
+    inputs:
+      test:
+        description: Only try the signing key and publish nothing
+        type: boolean
+        default: false
   schedule:
     - cron: "17 */3 * * *"
 
@@ -23,7 +28,9 @@ jobs:
         run: |
           gh release download -R TNYCL/stickle --pattern '*_amd64.deb' --dir "$RUNNER_TEMP/new"
           deb=$(ls "$RUNNER_TEMP"/new/*.deb)
-          if [ -e "pool/main/$(basename "$deb")" ]; then
+          if [ "${{ inputs.test }}" = true ]; then
+            echo "deb=$deb" >> "$GITHUB_OUTPUT"
+          elif [ -e "pool/main/$(basename "$deb")" ]; then
             echo "$(basename "$deb") is published already."
           else
             echo "deb=$deb" >> "$GITHUB_OUTPUT"
@@ -45,8 +52,9 @@ jobs:
           rm -rf "$GNUPGHOME" "$PASSPHRASE_FILE"
           # Everyone who added the repository has this key, so it must not change.
           git diff --exit-code --stat tnycl.gpg
+          gpgv --keyring ./tnycl.gpg dists/stable/InRelease > /dev/null
       - name: Push
-        if: steps.get.outputs.deb
+        if: steps.get.outputs.deb && !inputs.test
         env:
           DEB: ${{ steps.get.outputs.deb }}
         run: |

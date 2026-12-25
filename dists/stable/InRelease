@@ -1,0 +1,20 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Origin: TNYCL
+Label: TNYCL
+Suite: stable
+Codename: stable
+Architectures: amd64
+Components: main
+Date: Fri, 25 Dec 2026 23:10:04 +0000
+SHA256:
+ ac5e54cc0ca42c15371fd8b7a91bccfa5a06e1d443b549a9ed06dd331b553606 869 main/binary-amd64/Packages
+ 5cd3603c5dc299005f782bc21f487922ea1f7b05f04fbecd96902a99e6e954fa 596 main/binary-amd64/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iHUEARYKAB0WIQSmCZgHt5cF4kcF/evNUxdxRh8vUAUCay73zAAKCRDNUxdxRh8v
+UIWDAPkB+BlrjDh5YJ+qkilyIWoeFC8NrMALr2uFIjM/jNFEUAD+NQ5mwOq7kGOd
+ETO/+xDrmc/cq6C9ibsv3z8PUeUt9gM=
+=5WDk
+-----END PGP SIGNATURE-----

@@ -6,5 +6,11 @@
 <style>body{font:16px/1.6 system-ui,sans-serif;max-width:44rem;margin:3rem auto;padding:0 1rem}</style>
 <h1>apt.tnycl.com</h1>
 <p>The apt repository for <a href="https://github.com/TNYCL/stickle">Stickle</a>, sticky notes for the Linux desktop.</p>
-<p>It is being set up. Until then, get the <code>.deb</code> from <a href="https://github.com/TNYCL/stickle/releases">Releases</a>.</p>
+<p>For Ubuntu 26.04 and Debian 13 on amd64. Needs <code>curl</code>.</p>
+<pre style="overflow-x:auto;padding:1rem;background:#8882">sudo curl -fsSLo /usr/share/keyrings/tnycl.gpg https://apt.tnycl.com/tnycl.gpg
+echo "deb [arch=amd64 signed-by=/usr/share/keyrings/tnycl.gpg] https://apt.tnycl.com stable main" | sudo tee /etc/apt/sources.list.d/tnycl.list
+sudo apt update
+sudo apt install stickle</pre>
+<p>New versions then come with <code>sudo apt upgrade</code>.</p>
+<p>Key fingerprint: <code>A6099807B79705E24705FDEBCD531771461F2F50</code></p>
 </html>

@@ -1,0 +1,21 @@
+Package: stickle
+Version: 0.1.0
+Architecture: amd64
+Maintainer: TNYCL <TNYCL@users.noreply.github.com>
+Installed-Size: 1324
+Depends: libc6 (>= 2.34), libgcc-s1, libglib2.0-0t64, libgtk-4-1 (>= 4.16), libadwaita-1-0 (>= 1.6), adwaita-icon-theme, librsvg2-common
+Filename: pool/main/stickle_0.1.0_amd64.deb
+Size: 535354
+MD5sum: 5cf91bd6e55901d29ff9b221b1775bc6
+SHA1: eb6f058871f648999ea579e694b2092f56bf32a9
+SHA256: 37edce1fc6f557d71fed79827cb99df9979a9e96ca3511694778f53cc6f4a2f9
+Section: utils
+Priority: optional
+Homepage: https://github.com/TNYCL/stickle
+Description: sticky notes for the Linux desktop
+ Stickle puts colorful notes on your desktop, with formatting, checklists,
+ search, a trash and daily backups. Each note is a plain Markdown file.
+ .
+ On GNOME 50 the included shell extension can keep notes on top of other
+ windows. It is off until you enable it.
+

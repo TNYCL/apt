@@ -1,0 +1,59 @@
+# Signs the newest Stickle release and adds it to the repository.
+name: Publish
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */3 * * *"
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: publish
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Get the newest release
+        id: get
+        run: |
+          gh release download -R TNYCL/stickle --pattern '*_amd64.deb' --dir "$RUNNER_TEMP/new"
+          deb=$(ls "$RUNNER_TEMP"/new/*.deb)
+          if [ -e "pool/main/$(basename "$deb")" ]; then
+            echo "$(basename "$deb") is published already."
+          else
+            echo "deb=$deb" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Sign
+        if: steps.get.outputs.deb
+        env:
+          DEB: ${{ steps.get.outputs.deb }}
+          KEY: ${{ secrets.APT_SIGNING_KEY }}
+          PASSPHRASE: ${{ secrets.APT_SIGNING_PASSPHRASE }}
+        run: |
+          umask 077
+          export GNUPGHOME="$RUNNER_TEMP/gnupg" PASSPHRASE_FILE="$RUNNER_TEMP/passphrase"
+          mkdir "$GNUPGHOME"
+          printf %s "$PASSPHRASE" > "$PASSPHRASE_FILE"
+          printf '%s\n' "$KEY" | gpg --batch --import
+          (umask 022; ./publish.sh "$DEB")
+          gpgconf --kill all
+          rm -rf "$GNUPGHOME" "$PASSPHRASE_FILE"
+          # Everyone who added the repository has this key, so it must not change.
+          git diff --exit-code --stat tnycl.gpg
+      - name: Push
+        if: steps.get.outputs.deb
+        env:
+          DEB: ${{ steps.get.outputs.deb }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dists pool
+          git commit -m "Publish $(basename "$DEB" _amd64.deb | tr _ ' ')"
+          git push
+          # A push from a workflow does not start a Pages build by itself.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

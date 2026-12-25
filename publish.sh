@@ -3,6 +3,11 @@
 set -eu
 key="=TNYCL apt repository"
 gpg --list-secret-keys "$key" > /dev/null
+# Without a passphrase file, gpg opens a window that asks for it.
+sign() {
+    gpg --yes ${PASSPHRASE_FILE:+--batch --pinentry-mode loopback --passphrase-file "$PASSPHRASE_FILE"} \
+        --local-user "$key" "$@"
+}
 for deb in "$@"; do
     install -Dm644 "$deb" -t "$(dirname "$0")/pool/main"
 done
@@ -27,7 +32,7 @@ gzip -9nk -f $lists/Packages
     done
 } > Release
 
-gpg --yes --local-user "$key" --clearsign -o InRelease Release
-gpg --yes --local-user "$key" --armor --detach-sign -o Release.gpg Release
+sign --clearsign -o InRelease Release
+sign --armor --detach-sign -o Release.gpg Release
 gpg --export "$key" > ../../tnycl.gpg
 echo "Signed. Commit and push to publish."

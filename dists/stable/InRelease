@@ -7,14 +7,14 @@ Suite: stable
 Codename: stable
 Architectures: amd64
 Components: main
-Date: Fri, 25 Dec 2026 23:10:04 +0000
+Date: Fri, 25 Dec 2026 23:29:17 +0000
 SHA256:
- ac5e54cc0ca42c15371fd8b7a91bccfa5a06e1d443b549a9ed06dd331b553606 869 main/binary-amd64/Packages
- 5cd3603c5dc299005f782bc21f487922ea1f7b05f04fbecd96902a99e6e954fa 596 main/binary-amd64/Packages.gz
+ 746f31824160874739b886dd3c929a96e18f2b65dda69c514aafffab3d9feada 1738 main/binary-amd64/Packages
+ e41ff0a667d9e00f63101126d3f4d18faf29c6b628e58b54ae68be5d43fca107 726 main/binary-amd64/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQSmCZgHt5cF4kcF/evNUxdxRh8vUAUCay73zAAKCRDNUxdxRh8v
-UIWDAPkB+BlrjDh5YJ+qkilyIWoeFC8NrMALr2uFIjM/jNFEUAD+NQ5mwOq7kGOd
-ETO/+xDrmc/cq6C9ibsv3z8PUeUt9gM=
-=5WDk
+iHUEARYKAB0WIQSmCZgHt5cF4kcF/evNUxdxRh8vUAUCay78TQAKCRDNUxdxRh8v
+UMC5AP9mFYdDd0Hn4Oo7bPyJV8Xz++eEOZdYOC3wg25BZASMygEA98r5V6juPfoN
+JURXVv2d06hs+Gbx2Yl/J8YFmfoDHAQ=
+=vCxK
 -----END PGP SIGNATURE-----

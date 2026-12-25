@@ -19,3 +19,24 @@ Description: sticky notes for the Linux desktop
  On GNOME 50 the included shell extension can keep notes on top of other
  windows. It is off until you enable it.
 
+Package: stickle
+Version: 0.1.1
+Architecture: amd64
+Maintainer: TNYCL <TNYCL@users.noreply.github.com>
+Installed-Size: 1324
+Depends: libc6 (>= 2.34), libgcc-s1, libglib2.0-0t64, libgtk-4-1 (>= 4.16), libadwaita-1-0 (>= 1.6), adwaita-icon-theme, librsvg2-common
+Filename: pool/main/stickle_0.1.1_amd64.deb
+Size: 501548
+MD5sum: 8b044fccfb24cbb07ba00dfdd5934a54
+SHA1: ab3e8bc436a6993f8fd7777b2be019589c4c8924
+SHA256: 27b97cebf344e7c9beacafa660469d9350fc7728ce532d3b5b8bf8789191a5d6
+Section: utils
+Priority: optional
+Homepage: https://github.com/TNYCL/stickle
+Description: sticky notes for the Linux desktop
+ Stickle puts colorful notes on your desktop, with formatting, checklists,
+ search, a trash and daily backups. Each note is a plain Markdown file.
+ .
+ On GNOME 50 the included shell extension can keep notes on top of other
+ windows. It is off until you enable it.
+
